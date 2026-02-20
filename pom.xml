@@ -54,11 +54,17 @@
         </dependency>
 
         <!-- Extension para cloud SQL-->
-        <dependency>
+        <!--<dependency>
             <groupId>com.google.cloud.sql</groupId>
             <artifactId>postgres-socket-factory</artifactId>
             <version>${postgres-socket-factory.version}</version>
-        </dependency>
+        </dependency>-->
+
+        <!--<dependency>
+            <groupId>io.netty</groupId>
+            <artifactId>netty-transport-native-epoll</artifactId>
+            <classifier>linux-x86_64</classifier>
+        </dependency>-->
 
         <!--OPENAPI / SWAGGER  -->
 

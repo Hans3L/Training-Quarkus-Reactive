@@ -1,0 +1,2 @@
+ALTER TABLE shipments
+DROP CONSTRAINT shipments_customer_id_key;

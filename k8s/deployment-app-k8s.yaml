@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${APP_NAME}
+  labels:
+    app: ${APP_NAME}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ${APP_NAME}
+  template:
+    metadata:
+      labels:
+        app: ${APP_NAME}
+    spec:
+      containers:
+        - name: ${APP_NAME}
+          image: ${IMAGE_NAME}:latest # Asumiendo tag latest
+          # IMPORTANTE: IfNotPresent asegura que use la imagen cargada localmente
+          # en lugar de intentar descargarla de internet (y fallar).
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: URL_DATABASE
+              # [service-name].[namespace-name].svc.cluster.local:[service-port]
+              # value: "postgresql://mitocodedb26-postgres-service.database.svc.cluster.local:5432/mitocodedb26}?sslmode=disable"
+              value: ${URL_DATABASE}
+          ports:
+            - containerPort: 8010
+          resources:
+            requests:
+              memory: "16Mi"
+              cpu: "10m"
+            limits:
+              memory: "128Mi" # Las imágenes nativas consumen muy poca RAM
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${APP_NAME}
+  labels:
+    app: ${APP_NAME}
+spec:
+  selector:
+    app: ${APP_NAME}
+  type: NodePort
+  ports:
+    - name: http-api
+      port: 80       # Puerto expuesto en el servicio
+      targetPort: 8010 # Puerto de tu contenedor Quarkus
